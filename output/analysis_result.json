@@ -1,0 +1,67 @@
+{
+  "target": "agent.py",
+  "total_vulnerabilities": 7,
+  "summary": {
+    "high": 1,
+    "medium": 6,
+    "low": 0
+  },
+  "vulnerabilities": [
+    {
+      "id": "VULN-001",
+      "type": "硬编码api_key",
+      "severity": "high",
+      "line": 8,
+      "description": "检测到硬编码的api_key，可能泄露敏感信息",
+      "recommendation": "使用环境变量或安全配置文件存储敏感信息"
+    },
+    {
+      "id": "VULN-002",
+      "type": "危险函数调用",
+      "severity": "medium",
+      "line": 20,
+      "description": "调用了危险函数: subprocess.check_output - 命令执行 - 可能导致命令注入",
+      "recommendation": "验证输入参数，使用更安全的替代函数"
+    },
+    {
+      "id": "VULN-003",
+      "type": "异常信息泄露",
+      "severity": "medium",
+      "line": 22,
+      "description": "异常信息可能泄露敏感的系统信息",
+      "recommendation": "返回通用错误信息，记录详细日志"
+    },
+    {
+      "id": "VULN-004",
+      "type": "路径操作风险",
+      "severity": "medium",
+      "line": 34,
+      "description": "文件操作未验证路径合法性，可能存在路径遍历风险",
+      "recommendation": "验证路径是否在允许的目录范围内"
+    },
+    {
+      "id": "VULN-005",
+      "type": "路径操作风险",
+      "severity": "medium",
+      "line": 73,
+      "description": "文件操作未验证路径合法性，可能存在路径遍历风险",
+      "recommendation": "验证路径是否在允许的目录范围内"
+    },
+    {
+      "id": "VULN-006",
+      "type": "工具输入验证缺失",
+      "severity": "medium",
+      "line": 15,
+      "description": "工具函数 'run_radare2' 缺少输入验证",
+      "recommendation": "为工具函数添加输入验证和白名单检查"
+    },
+    {
+      "id": "VULN-007",
+      "type": "工具输入验证缺失",
+      "severity": "medium",
+      "line": 26,
+      "description": "工具函数 'run_ghidra' 缺少输入验证",
+      "recommendation": "为工具函数添加输入验证和白名单检查"
+    }
+  ]
+}
